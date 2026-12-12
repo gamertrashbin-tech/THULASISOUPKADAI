@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thulasi Soup Kadai — Fresh Non-Veg Soups</title>
+  <meta name="description" content="Check today's status and available dishes at Thulasi Soup Kadai." />
+  <script>
+    (function () {
+      var t = localStorage.getItem("tsk_theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=15" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b7a3d' stroke-width='2' stroke-linecap='round'><path d='M4 11h16c0 4.4-3.6 8-8 8s-8-3.6-8-8z'/><path d='M9 4c-.6.9-.6 1.8 0 2.7M12.5 3.5c-.6.9-.6 1.8 0 2.7M16 4c-.6.9-.6 1.8 0 2.7'/></svg>" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">
+          <svg id="brandSvg" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16c0 4.4-3.6 8-8 8s-8-3.6-8-8z"/><path d="M9 4c-.6.9-.6 1.8 0 2.7M12.5 3.5c-.6.9-.6 1.8 0 2.7M16 4c-.6.9-.6 1.8 0 2.7"/></svg>
+          <img id="brandLogo" class="brand-logo hidden" alt="Logo" onerror="this.classList.add('hidden');var s=document.getElementById('brandSvg');if(s)s.classList.remove('hidden')" />
+        </span>
+        <span class="brand-text">Thulasi Soup Kadai</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ===== STATUS CARD ===== -->
+    <section class="status-card open" id="statusCard" aria-live="polite">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span id="statusBadgeText">OPEN TODAY</span>
+      </div>
+      <h1 id="statusTitle">We're Open Today</h1>
+      <p id="statusMessage">We're serving from 3 pm</p>
+    </section>
+
+    <!-- ===== MENU ===== -->
+    <section class="menu-section" id="menuSection">
+      <div class="section-head">
+        <h2>Today's Menu</h2>
+        <p>Freshly prepared &amp; served hot</p>
+      </div>
+
+      <div id="dishesSkeleton" class="dishes-grid">
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-line"></div>
+          <div class="skeleton-line short"></div>
+        </div>
+      </div>
+
+      <div id="dishesGrid" class="dishes-grid hidden"></div>
+
+      <div id="dishesEmpty" class="empty-state hidden">
+        <div class="empty-icon">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16c0 4.4-3.6 8-8 8s-8-3.6-8-8z"/><path d="M9 4c-.6.9-.6 1.8 0 2.7M12.5 3.5c-.6.9-.6 1.8 0 2.7M16 4c-.6.9-.6 1.8 0 2.7"/></svg>
+        </div>
+        <h3>No dishes listed yet</h3>
+        <p>Check back soon — today's special is on the way!</p>
+      </div>
+    </section>
+
+    <!-- ===== LOCATION ===== -->
+    <section class="location-section">
+      <a id="locationBtn" class="btn btn-yellow btn-lg"
+         href="https://www.google.com/maps/search/?api=1&query=Thulasi+Soup+Kadai"
+         target="_blank" rel="noopener noreferrer">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Get Directions
+      </a>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact-section" id="contactSection">
+      <div class="section-head">
+        <h2>Contact Us</h2>
+        <p>Call or message Thulasi (Owner) directly</p>
+      </div>
+
+      <div class="contact-grid">
+        <a class="contact-card" id="callCard" href="tel:+919943311462">
+          <span class="contact-ico">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          </span>
+          <span class="contact-meta">
+            <span class="contact-label">Call Us</span>
+            <span class="contact-value" id="callValue">+91 99433 11462</span>
+          </span>
+        </a>
+
+        <a class="contact-card contact-wa" id="waCard" href="https://wa.me/919943311462" target="_blank" rel="noopener noreferrer">
+          <span class="contact-ico">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.7 8.4c.3-.5 1.4-.4 1.8 0l.7 1.2c.2.4 0 .8-.4 1.1-.4.3-.5.5-.3.9.5 1 1.8 2.2 2.8 2.7.4.2.8 0 1-.4l.4-.9c.2-.4.6-.6 1-.4l1.3.6c.4.2.6.7.4 1.1-.5.9-1.7 1.4-2.8 1.2-3.3-.6-6.7-4-7.2-7.2-.1-.9.4-1.8 1-2.3z"/></svg>
+          </span>
+          <span class="contact-meta">
+            <span class="contact-label">WhatsApp</span>
+            <span class="contact-value" id="waValue">+91 99433 11462</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-brand">
+        <span class="footer-icon">
+          <svg id="footerSvg" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16c0 4.4-3.6 8-8 8s-8-3.6-8-8z"/><path d="M9 4c-.6.9-.6 1.8 0 2.7M12.5 3.5c-.6.9-.6 1.8 0 2.7M16 4c-.6.9-.6 1.8 0 2.7"/></svg>
+          <img id="footerLogo" class="footer-logo hidden" alt="Logo" onerror="this.classList.add('hidden');var s=document.getElementById('footerSvg');if(s)s.classList.remove('hidden')" />
+        </span>
+        Thulasi Soup Kadai
+      </p>
+      <p>Fresh non-veg soups, served with love.</p>
+      <p class="footer-copy">&copy; 2026 Thulasi Soup Kadai</p>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js?v=8"></script>
+</body>
+</html>
